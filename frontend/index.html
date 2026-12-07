@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Management</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%234f46e5'/><path d='M12 6 4 10l8 4 8-4-8-4Zm-5 6v3.5c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5V12' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-4.5M22 9v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm10 9v-1.5a3.5 3.5 0 0 0-2.5-3.35M15.5 4.15a3.5 3.5 0 0 1 0 6.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m20 20-4-4m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Zm6.5 11 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Zm0 0v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m21 16-5-5-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 6-3v10l-6-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- ============ Auth (sign in / sign up) ============ -->
+  <div id="auth" class="auth" hidden>
+    <aside class="auth-hero">
+      <div class="brand brand-light">
+        <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
+        College Management
+      </div>
+      <div class="hero-copy">
+        <h1>Run your college in one simple place.</h1>
+        <p>Keep track of departments and students without spreadsheets.</p>
+        <ul class="hero-points">
+          <li><svg><use href="#i-check"/></svg> Add students in seconds</li>
+          <li><svg><use href="#i-check"/></svg> See every department at a glance</li>
+          <li><svg><use href="#i-check"/></svg> Secure sign-in for your team</li>
+        </ul>
+      </div>
+      <p class="hero-foot">College Management System</p>
+    </aside>
+
+    <main class="auth-panel">
+      <!-- Sign in -->
+      <section id="view-signin" class="auth-form-wrap" hidden>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to continue to your dashboard.</p>
+        <form id="signin-form" class="stack" novalidate>
+          <div class="field">
+            <label for="signin-email">Email</label>
+            <input id="signin-email" type="email" name="email" placeholder="you@college.edu" autocomplete="email">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="signin-password">Password</label>
+            <div class="password">
+              <input id="signin-password" type="password" name="password" placeholder="Your password" autocomplete="current-password">
+              <button type="button" class="reveal" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+          <div class="form-alert" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Sign in <svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="switch">New here? <a href="#/signup">Create an account</a></p>
+      </section>
+
+      <!-- Sign up -->
+      <section id="view-signup" class="auth-form-wrap" hidden>
+        <h2>Create your account</h2>
+        <p class="muted">It takes less than a minute.</p>
+        <form id="signup-form" class="stack" novalidate>
+          <div class="field">
+            <label for="signup-name">Full name</label>
+            <input id="signup-name" type="text" name="full_name" placeholder="e.g. Priya Sharma" autocomplete="name">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input id="signup-email" type="email" name="email" placeholder="you@college.edu" autocomplete="email">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <div class="password">
+              <input id="signup-password" type="password" name="password" placeholder="At least 8 characters" autocomplete="new-password">
+              <button type="button" class="reveal" aria-label="Show password"><svg><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="strength" aria-hidden="true"><span></span></div>
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="signup-confirm">Confirm password</label>
+            <input id="signup-confirm" type="password" name="confirm" placeholder="Type it again" autocomplete="new-password">
+            <p class="field-error"></p>
+          </div>
+          <div class="form-alert" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block">Create account <svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <p class="switch">Already have an account? <a href="#/signin">Sign in</a></p>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ App shell ============ -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
+        College Management
+      </div>
+      <nav class="nav">
+        <a href="#/overview" data-page="overview"><svg><use href="#i-home"/></svg> Overview</a>
+        <a href="#/students" data-page="students"><svg><use href="#i-users"/></svg> Students</a>
+        <a href="#/departments" data-page="departments"><svg><use href="#i-building"/></svg> Departments</a>
+        <a href="#/documents" data-page="documents"><svg><use href="#i-file"/></svg> Documents</a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="avatar" id="user-avatar"></span>
+        <div class="who">
+          <strong id="user-name"></strong>
+          <span id="user-email"></span>
+        </div>
+        <button class="icon-btn" id="logout-btn" title="Sign out" aria-label="Sign out"><svg><use href="#i-logout"/></svg></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="page-head">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+        <div>
+          <h1 id="page-title"></h1>
+          <p class="muted" id="page-subtitle"></p>
+        </div>
+        <div class="page-actions" id="page-actions"></div>
+      </header>
+
+      <!-- Overview -->
+      <section id="page-overview" class="page" hidden>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-icon indigo"><svg><use href="#i-users"/></svg></span>
+            <div><p class="stat-label">Students</p><p class="stat-value" id="stat-students">0</p></div>
+          </div>
+          <div class="stat">
+            <span class="stat-icon emerald"><svg><use href="#i-building"/></svg></span>
+            <div><p class="stat-label">Departments</p><p class="stat-value" id="stat-departments">0</p></div>
+          </div>
+          <div class="stat">
+            <span class="stat-icon amber"><svg><use href="#i-home"/></svg></span>
+            <div><p class="stat-label">Largest department</p><p class="stat-value small" id="stat-largest">—</p></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Recently added students</h3>
+              <a href="#/students" class="link">View all</a>
+            </div>
+            <ul class="list" id="recent-students"></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Quick actions</h3></div>
+            <div class="quick">
+              <button class="quick-card" data-action="add-student">
+                <span class="stat-icon indigo"><svg><use href="#i-plus"/></svg></span>
+                <span><strong>Add a student</strong><small>Enrol a student into a department</small></span>
+              </button>
+              <button class="quick-card" data-action="add-department">
+                <span class="stat-icon emerald"><svg><use href="#i-plus"/></svg></span>
+                <span><strong>Add a department</strong><small>Create a new department</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Students -->
+      <section id="page-students" class="page" hidden>
+        <div class="panel">
+          <div class="toolbar">
+            <label class="search">
+              <svg><use href="#i-search"/></svg>
+              <input type="search" id="student-search" placeholder="Search students by name">
+            </label>
+            <select id="student-filter" aria-label="Filter by department"></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Department</th><th class="right">ID</th></tr></thead>
+              <tbody id="student-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Departments -->
+      <section id="page-departments" class="page" hidden>
+        <div class="dept-grid" id="department-grid"></div>
+      </section>
+
+      <!-- Documents -->
+      <section id="page-documents" class="page" hidden>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" multiple hidden
+            accept=".pdf,.docx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp,.mp4,.mov,.webm,.mp3,.wav,.m4a">
+          <span class="stat-icon indigo"><svg><use href="#i-upload"/></svg></span>
+          <strong>Drop files here or <u>browse</u></strong>
+          <small>PDF, Word, text, images, video and audio · up to 100 MB each</small>
+        </label>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Document</th><th>Status</th><th class="right">Added</th><th></th></tr></thead>
+              <tbody id="document-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Assistant -->
+    <button class="chat-fab" id="chat-fab" aria-label="Open assistant">
+      <svg><use href="#i-sparkle"/></svg><span>Ask assistant</span>
+    </button>
+    <section class="chat" id="chat" hidden aria-label="Assistant">
+      <header class="chat-head">
+        <span class="chat-avatar"><svg><use href="#i-sparkle"/></svg></span>
+        <div class="grow">
+          <strong>Assistant</strong>
+          <small>Powered by Gemini</small>
+        </div>
+        <button class="icon-btn" id="chat-reset" title="New conversation" aria-label="New conversation"><svg><use href="#i-refresh"/></svg></button>
+        <button class="icon-btn" id="chat-close" title="Close" aria-label="Close assistant"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="chat-body" id="chat-body">
+        <div class="chat-welcome" id="chat-welcome">
+          <span class="chat-avatar big"><svg><use href="#i-sparkle"/></svg></span>
+          <strong>Hi! How can I help?</strong>
+          <p>Ask about students and departments, tell me what to add, or attach a document (<svg class="inline-icon"><use href="#i-clip"/></svg>) and ask questions about it.</p>
+          <div class="chips">
+            <button class="chip">How many students are in each department?</button>
+            <button class="chip">Add a student named Rahul to Physics</button>
+            <button class="chip">Summarise my uploaded documents</button>
+            <button class="chip">What do my documents say about exams?</button>
+          </div>
+        </div>
+      </div>
+      <form class="chat-input" id="chat-form">
+        <button type="button" class="icon-btn attach" id="chat-attach" title="Upload a document" aria-label="Upload a document"><svg><use href="#i-clip"/></svg></button>
+        <textarea id="chat-text" rows="1" placeholder="Ask or tell me what to do…" maxlength="2000"></textarea>
+        <button type="submit" class="send" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ============ Modals ============ -->
+  <div class="modal" id="modal-student" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-student-title">
+      <div class="modal-head">
+        <h3 id="modal-student-title">Add a student</h3>
+        <button class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <form id="student-form" class="stack" novalidate>
+        <div class="field">
+          <label for="student-name">Student name</label>
+          <input id="student-name" name="student_name" placeholder="e.g. Rahul Verma" autocomplete="off">
+          <p class="field-error"></p>
+        </div>
+        <div class="field">
+          <label for="student-department">Department</label>
+          <select id="student-department" name="department_id"></select>
+          <p class="field-error"></p>
+        </div>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Add student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-department" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-department-title">
+      <div class="modal-head">
+        <h3 id="modal-department-title">Add a department</h3>
+        <button class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
+      </div>
+      <form id="department-form" class="stack" novalidate>
+        <div class="field">
+          <label for="department-name">Department name</label>
+          <input id="department-name" name="department_name" placeholder="e.g. Computer Science" autocomplete="off">
+          <p class="field-error"></p>
+        </div>
+        <div class="form-alert" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Add department</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-confirm" hidden>
+    <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <div class="confirm-icon"><svg><use href="#i-trash"/></svg></div>
+      <h3 id="confirm-title"></h3>
+      <p id="confirm-text" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
